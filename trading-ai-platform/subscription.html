@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطط الاشتراك - منصة التداول</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">📊</div>
+                <span>Trading AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="analysis.html">التحليل الذكي</a></li>
+                <li><a href="chart.html">الشارتات</a></li>
+                <li><a href="education.html">التعليم</a></li>
+            </ul>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-btn">لوحة التحكم</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="analysis-page">
+        <div class="section-title">
+            <h2>اختر <span>خطتك</span></h2>
+            <p>اشتراك مرن يناسب احتياجاتك</p>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- Free Plan -->
+            <div class="pricing-card">
+                <h3>المجاني</h3>
+                <div class="price">$0 <span>/شهر</span></div>
+                <p style="color:var(--text-muted); margin-bottom:2rem;">للمبتدئين</p>
+                <ul class="pricing-features">
+                    <li>5 تحليلات/شهر</li>
+                    <li>معلومات أساسية عن المؤشرات</li>
+                    <li>شارتات TradingView</li>
+                    <li>دعم عبر البريد</li>
+                    <li style="text-decoration:line-through; opacity:0.5;">تحليل جميع الفريمات</li>
+                    <li style="text-decoration:line-through; opacity:0.5;">الدورات التعليمية</li>
+                    <li style="text-decoration:line-through; opacity:0.5;">التوصيات اليومية</li>
+                </ul>
+                <button class="btn btn-outline" style="width:100%;" onclick="selectPlan('free')">الخطة الحالية</button>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="pricing-card featured">
+                <h3>الاحترافي</h3>
+                <div class="price">$29 <span>/شهر</span></div>
+                <p style="color:var(--text-muted); margin-bottom:2rem;">للمتداولين الجادين</p>
+                <ul class="pricing-features">
+                    <li>تحليلات غير محدودة</li>
+                    <li>تحليل جميع الفريمات</li>
+                    <li>دورات تعليمية كاملة</li>
+                    <li>توصيات يومية</li>
+                    <li>دعم على مدار الساعة</li>
+                    <li>تنبيهات فورية</li>
+                    <li style="text-decoration:line-through; opacity:0.5;">جلسات خاصة</li>
+                </ul>
+                <button class="btn btn-primary" style="width:100%;" onclick="selectPlan('pro')">اشترك الآن</button>
+            </div>
+
+            <!-- Manager Plan -->
+            <div class="pricing-card">
+                <h3>المدير</h3>
+                <div class="price">$99 <span>/شهر</span></div>
+                <p style="color:var(--text-muted); margin-bottom:2rem;">للمحترفين</p>
+                <ul class="pricing-features">
+                    <li>كل مميزات الاحترافي</li>
+                    <li>تحليل AI متقدم</li>
+                    <li>استراتيجيات مخصصة</li>
+                    <li>جلسات خاصة مع المحللين</li>
+                    <li>API كامل</li>
+                    <li>أولوية الدعم</li>
+                    <li>تقارير أسبوعية</li>
+                </ul>
+                <button class="btn btn-outline" style="width:100%;" onclick="selectPlan('premium')">تواصل معنا</button>
+            </div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="dashboard-card" style="margin-top:3rem;">
+            <h3 style="margin-bottom:1.5rem; text-align:center;">طرق الدفع المقبولة</h3>
+            <div style="display:flex; justify-content:center; gap:2rem; flex-wrap:wrap;">
+                <div style="text-align:center; padding:1.5rem; background:var(--dark); border-radius:var(--radius-sm);">
+                    <div style="font-size:2rem; margin-bottom:0.5rem;">💳</div>
+                    <p>بطاقة ائتمان</p>
+                </div>
+                <div style="text-align:center; padding:1.5rem; background:var(--dark); border-radius:var(--radius-sm);">
+                    <div style="font-size:2rem; margin-bottom:0.5rem;">🏦</div>
+                    <p>تحويل بنكي</p>
+                </div>
+                <div style="text-align:center; padding:1.5rem; background:var(--dark); border-radius:var(--radius-sm);">
+                    <div style="font-size:2rem; margin-bottom:0.5rem;">📱</div>
+                    <p>محفظة إلكترونية</p>
+                </div>
+                <div style="text-align:center; padding:1.5rem; background:var(--dark); border-radius:var(--radius-sm);">
+                    <div style="font-size:2rem; margin-bottom:0.5rem;">🪙</div>
+                    <p>عملات رقمية</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { checkAuth, updateSubscription } from './js/auth.js';
+
+        let currentUser = null;
+
+        checkAuth((user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            currentUser = user;
+        });
+
+        window.selectPlan = async function(plan) {
+            if (!currentUser) {
+                showToast('❌ يرجى تسجيل الدخول أولاً', 'error');
+                return;
+            }
+
+            if (plan === 'free') {
+                showToast('✅ أنت بالفعل على الخطة المجانية');
+                return;
+            }
+
+            // Show payment modal (simplified)
+            const confirmed = confirm(`هل تريد الاشتراك في الخطة ${plan === 'pro' ? 'الاحترافية' : 'المدير'}؟\n\nسيتم توجيهك لصفحة الدفع.`);
+
+            if (confirmed) {
+                // In production, redirect to Paddle/Stripe checkout
+                showToast('⏳ جاري تحويلك لصفحة الدفع...');
+
+                // Simulate payment success
+                setTimeout(async () => {
+                    const result = await updateSubscription(currentUser.uid, plan);
+                    if (result.success) {
+                        showToast('✅ تم ترقية اشتراكك بنجاح!');
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.html';
+                        }, 1500);
+                    }
+                }, 2000);
+            }
+        };
+
+        function showToast(message, type = 'success') {
+            const container = document.querySelector('.toast-container') || createToastContainer();
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function createToastContainer() {
+            const container = document.createElement('div');
+            container.className = 'toast-container';
+            document.body.appendChild(container);
+            return container;
+        }
+    </script>
+</body>
+</html>

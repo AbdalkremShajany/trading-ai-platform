@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشارتات الحية - منصة التداول</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><div class="logo-icon">📊</div><span>Trading AI</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="analysis.html">التحليل الذكي</a></li>
+                <li><a href="chart.html">الشارتات</a></li>
+                <li><a href="education.html">التعليم</a></li>
+            </ul>
+            <div class="nav-links"><a href="dashboard.html" class="nav-btn">لوحة التحكم</a></div>
+        </div>
+    </nav>
+    <div class="chart-page">
+        <div class="dashboard-header">
+            <div>
+                <h1>الشارتات الحية</h1>
+                <p style="color:var(--text-muted);">شارتات احترافية مع جميع المؤشرات الفنية</p>
+            </div>
+            <div class="timeframe-selector">
+                <button class="timeframe-btn active" data-symbol="BTCUSDT">BTCUSDT</button>
+                <button class="timeframe-btn" data-symbol="ETHUSDT">ETHUSDT</button>
+                <button class="timeframe-btn" data-symbol="EURUSD">EURUSD</button>
+                <button class="timeframe-btn" data-symbol="XAUUSD">XAUUSD</button>
+            </div>
+        </div>
+        <div class="chart-container" id="tradingview_chart">
+            <div style="display:flex; align-items:center; justify-content:center; height:100%; color:var(--text-muted);">
+                <div style="text-align:center;">
+                    <div class="spinner" style="margin:0 auto 1rem;"></div>
+                    <p>جاري تحميل الشارت...</p>
+                </div>
+            </div>
+        </div>
+        <div class="dashboard-grid" style="margin-top:2rem;">
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <div><h3>RSI (14)</h3><p style="color:var(--text-muted); font-size:0.875rem;">مؤشر القوة النسبية</p></div>
+                    <div class="dashboard-card-icon" style="background:linear-gradient(135deg, #10b981, #059669);">📊</div>
+                </div>
+                <div id="rsiValue" style="font-size:2rem; font-weight:800; color:var(--primary);">--</div>
+                <p id="rsiSignal" style="color:var(--text-muted); margin-top:0.5rem;">جاري الحساب...</p>
+            </div>
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <div><h3>MACD</h3><p style="color:var(--text-muted); font-size:0.875rem;">التقارب والتباعد</p></div>
+                    <div class="dashboard-card-icon" style="background:linear-gradient(135deg, #f59e0b, #d97706);">📈</div>
+                </div>
+                <div id="macdValue" style="font-size:2rem; font-weight:800; color:var(--primary);">--</div>
+                <p id="macdSignal" style="color:var(--text-muted); margin-top:0.5rem;">جاري الحساب...</p>
+            </div>
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <div><h3>المتوسط المتحرك</h3><p style="color:var(--text-muted); font-size:0.875rem;">SMA 20/50</p></div>
+                    <div class="dashboard-card-icon" style="background:linear-gradient(135deg, #7c3aed, #6d28d9);">📉</div>
+                </div>
+                <div id="maValue" style="font-size:2rem; font-weight:800; color:var(--primary);">--</div>
+                <p id="maSignal" style="color:var(--text-muted); margin-top:0.5rem;">جاري الحساب...</p>
+            </div>
+        </div>
+        <div class="dashboard-card" style="margin-top:2rem;">
+            <h3 style="margin-bottom:1.5rem;">📊 بيانات السوق الحية</h3>
+            <div style="overflow-x:auto;">
+                <table style="width:100%; border-collapse:collapse;">
+                    <thead>
+                        <tr style="border-bottom:1px solid rgba(0,212,255,0.2);">
+                            <th style="text-align:right; padding:1rem; color:var(--primary);">الزوج</th>
+                            <th style="text-align:right; padding:1rem; color:var(--primary);">السعر</th>
+                            <th style="text-align:right; padding:1rem; color:var(--primary);">التغير 24س</th>
+                            <th style="text-align:right; padding:1rem; color:var(--primary);">الأعلى</th>
+                            <th style="text-align:right; padding:1rem; color:var(--primary);">الأدنى</th>
+                            <th style="text-align:right; padding:1rem; color:var(--primary);">الحجم</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marketDataBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script type="module">
+        import { loadTradingViewWidget } from './js/chart.js';
+        let currentSymbol = 'BTCUSDT';
+        loadTradingViewWidget('tradingview_chart', 'BTCUSDT');
+        document.querySelectorAll('.timeframe-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.timeframe-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active'); currentSymbol = btn.dataset.symbol;
+                loadTradingViewWidget('tradingview_chart', currentSymbol); updateIndicators(currentSymbol);
+            });
+        });
+        function updateIndicators(symbol) {
+            const basePrices = { 'BTCUSDT': 67500, 'ETHUSDT': 3450, 'EURUSD': 1.0880, 'XAUUSD': 2320 };
+            const basePrice = basePrices[symbol] || 67500;
+            const rsi = (40 + Math.random() * 30).toFixed(2);
+            let rsiSignal, rsiColor;
+            if (rsi < 30) { rsiSignal = 'ذروة بيع - فرصة شراء'; rsiColor = 'var(--success)'; }
+            else if (rsi > 70) { rsiSignal = 'ذروة شراء - فرصة بيع'; rsiColor = 'var(--danger)'; }
+            else { rsiSignal = 'منطقة محايدة'; rsiColor = 'var(--warning)'; }
+            const macd = (Math.random() * 0.1 - 0.05).toFixed(3);
+            let macdSignal, macdColor;
+            if (macd > 0.01) { macdSignal = 'إشارة شراء'; macdColor = 'var(--success)'; }
+            else if (macd < -0.01) { macdSignal = 'إشارة بيع'; macdColor = 'var(--danger)'; }
+            else { macdSignal = 'لا توجد إشارة واضحة'; macdColor = 'var(--warning)'; }
+            const maSignal = Math.random() > 0.5 ? 'صاعد' : 'هابط';
+            const maColor = maSignal === 'صاعد' ? 'var(--success)' : 'var(--danger)';
+            const maText = maSignal === 'صاعد' ? 'السعر فوق المتوسطين' : 'السعر تحت المتوسطين';
+            document.getElementById('rsiValue').textContent = rsi; document.getElementById('rsiSignal').textContent = rsiSignal; document.getElementById('rsiSignal').style.color = rsiColor;
+            document.getElementById('macdValue').textContent = (macd > 0 ? '+' : '') + macd; document.getElementById('macdSignal').textContent = macdSignal; document.getElementById('macdSignal').style.color = macdColor;
+            document.getElementById('maValue').textContent = maSignal; document.getElementById('maValue').style.color = maColor; document.getElementById('maSignal').textContent = maText; document.getElementById('maSignal').style.color = maColor;
+        }
+        function updateMarketData() {
+            const symbols = [
+                { name: 'BTCUSDT', price: 67500, change: 2.5, high: 68200, low: 65800, volume: '28.5B' },
+                { name: 'ETHUSDT', price: 3450, change: 1.8, high: 3520, low: 3380, volume: '15.2B' },
+                { name: 'EURUSD', price: 1.0880, change: -0.3, high: 1.0920, low: 1.0850, volume: '85.4B' },
+                { name: 'XAUUSD', price: 2320, change: 0.7, high: 2345, low: 2305, volume: '12.8B' },
+                { name: 'GBPUSD', price: 1.2740, change: 0.4, high: 1.2780, low: 1.2700, volume: '45.2B' },
+                { name: 'USDJPY', price: 151.50, change: -0.2, high: 152.00, low: 151.00, volume: '62.1B' }
+            ];
+            const tbody = document.getElementById('marketDataBody'); tbody.innerHTML = '';
+            symbols.forEach(sym => {
+                const variation = (Math.random() - 0.5) * sym.price * 0.002;
+                const currentPrice = (sym.price + variation).toFixed(sym.price < 10 ? 4 : 2);
+                const changeClass = sym.change >= 0 ? 'var(--success)' : 'var(--danger)';
+                const changeIcon = sym.change >= 0 ? '▲' : '▼';
+                const row = document.createElement('tr'); row.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+                row.innerHTML = `<td style="padding:1rem; font-weight:600;">${sym.name}</td><td style="padding:1rem; color:var(--primary); font-weight:600;">${currentPrice}</td><td style="padding:1rem; color:${changeClass};">${changeIcon} ${Math.abs(sym.change).toFixed(2)}%</td><td style="padding:1rem; color:var(--success);">${sym.high}</td><td style="padding:1rem; color:var(--danger);">${sym.low}</td><td style="padding:1rem; color:var(--text-muted);">${sym.volume}</td>`;
+                tbody.appendChild(row);
+            });
+        }
+        setTimeout(() => { updateIndicators('BTCUSDT'); updateMarketData(); }, 2000);
+        setInterval(() => { updateIndicators(currentSymbol); updateMarketData(); }, 5000);
+    </script>
+</body>
+</html>

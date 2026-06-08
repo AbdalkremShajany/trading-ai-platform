@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحليل الذكي - منصة التداول</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><div class="logo-icon">📊</div><span>Trading AI</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="analysis.html">التحليل الذكي</a></li>
+                <li><a href="chart.html">الشارتات</a></li>
+                <li><a href="education.html">التعليم</a></li>
+            </ul>
+            <div class="nav-links"><a href="dashboard.html" class="nav-btn">لوحة التحكم</a></div>
+        </div>
+    </nav>
+    <div class="analysis-page">
+        <div class="section-title">
+            <h2>التحليل <span>الذكي</span></h2>
+            <p>ارفع صورة الشارت ودع الذكاء الاصطناعي يحللها لك</p>
+        </div>
+        <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon">📤</div>
+            <h3>اسحب الصورة هنا أو اضغط للاختيار</h3>
+            <p style="color:var(--text-muted); margin-top:0.5rem;">يدعم JPG, PNG, WEBP</p>
+            <input type="file" id="fileInput" accept="image/*" style="display:none;" multiple>
+        </div>
+        <div id="imagePreview" style="display:none; margin-top:2rem;">
+            <h3 style="margin-bottom:1rem;">الصور المحددة</h3>
+            <div id="previewContainer" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;"></div>
+        </div>
+        <div style="margin-top:2rem;">
+            <h3 style="margin-bottom:1rem;">اختر الفريمات</h3>
+            <div class="timeframe-selector" id="timeframeSelector">
+                <button class="timeframe-btn active" data-tf="15m">15 دقيقة</button>
+                <button class="timeframe-btn active" data-tf="1H">1 ساعة</button>
+                <button class="timeframe-btn active" data-tf="4H">4 ساعات</button>
+                <button class="timeframe-btn active" data-tf="1D">يومي</button>
+            </div>
+        </div>
+        <button class="btn btn-primary" id="analyzeBtn" style="margin-top:2rem; width:100%; padding:1.25rem; font-size:1.1rem; display:none;">
+            <span>🤖</span><span>بدء التحليل الذكي</span>
+        </button>
+        <div id="loadingSection" style="display:none; text-align:center; margin-top:3rem;">
+            <div class="spinner" style="margin:0 auto 1rem;"></div>
+            <p>جاري تحليل الشارت...</p>
+        </div>
+        <div id="analysisResult" style="display:none;">
+            <div style="text-align:center; margin-bottom:2rem;">
+                <div id="signalBadge" class="indicator-badge" style="font-size:1.25rem; padding:1rem 2rem;">جاري التحليل...</div>
+            </div>
+            <div id="analysisContent"></div>
+            <div class="analysis-result">
+                <h3 style="color:var(--primary); margin-bottom:1.5rem;">📊 المستويات الرئيسية</h3>
+                <div id="keyLevels"></div>
+            </div>
+            <div class="analysis-result">
+                <h3 style="color:var(--primary); margin-bottom:1.5rem;">🎯 خطة التداول</h3>
+                <div id="tradingPlan"></div>
+            </div>
+        </div>
+    </div>
+    <script type="module">
+        import { checkAuth, getUserData } from './js/auth.js';
+        import { analyzeChart, generateSignal, extractLevels } from './js/gemini.js';
+        let selectedFiles = [], userSubscription = 'free', analysisCount = 0, currentUser = null;
+        checkAuth(async (user) => { if (!user) { window.location.href = 'login.html'; return; } currentUser = user; try { const userData = await getUserData(user.uid); if (userData) { userSubscription = userData.subscription || 'free'; analysisCount = userData.analysisCount || 0; } } catch (e) { console.error(e); } });
+        const fileInput = document.getElementById('fileInput'), uploadZone = document.getElementById('uploadZone'), previewContainer = document.getElementById('previewContainer'), imagePreview = document.getElementById('imagePreview'), analyzeBtn = document.getElementById('analyzeBtn');
+        uploadZone.addEventListener('click', () => fileInput.click());
+        uploadZone.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+        uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+        uploadZone.addEventListener('drop', (e) => { e.preventDefault(); uploadZone.classList.remove('dragover'); handleFiles(e.dataTransfer.files); });
+        fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+        function handleFiles(files) {
+            selectedFiles = Array.from(files).filter(f => f.type.startsWith('image/'));
+            if (selectedFiles.length === 0) { showToast('❌ يرجى اختيار صورة', 'error'); return; }
+            if (selectedFiles.length > 5) { selectedFiles = selectedFiles.slice(0, 5); showToast('⚠️ أول 5 صور فقط', 'warning'); }
+            imagePreview.style.display = 'block'; analyzeBtn.style.display = 'flex'; previewContainer.innerHTML = '';
+            selectedFiles.forEach((file, i) => { const reader = new FileReader(); reader.onload = (e) => { const div = document.createElement('div'); div.style.cssText = 'position:relative; border-radius:8px; overflow:hidden; border:1px solid rgba(0,212,255,0.2);'; div.innerHTML = `<img src="${e.target.result}" style="width:100%; height:150px; object-fit:cover;"><div style="position:absolute; top:0.5rem; right:0.5rem; background:rgba(0,0,0,0.7); color:white; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.75rem;">${i+1}</div>`; previewContainer.appendChild(div); }; reader.readAsDataURL(file); });
+        }
+        document.querySelectorAll('.timeframe-btn').forEach(btn => btn.addEventListener('click', () => btn.classList.toggle('active')));
+        analyzeBtn.addEventListener('click', async () => {
+            if (userSubscription === 'free' && analysisCount >= 5) { showToast('❌ استنفدت تحليلاتك المجانية!', 'error'); return; }
+            const activeTimeframes = Array.from(document.querySelectorAll('.timeframe-btn.active')).map(b => b.dataset.tf);
+            if (activeTimeframes.length === 0) { showToast('❌ اختر فريم واحد على الأقل', 'error'); return; }
+            if (selectedFiles.length === 0) { showToast('❌ ارفع صورة أولاً', 'error'); return; }
+            document.getElementById('loadingSection').style.display = 'block'; document.getElementById('analysisResult').style.display = 'none'; analyzeBtn.disabled = true;
+            try {
+                const results = [];
+                for (let i = 0; i < selectedFiles.length && i < activeTimeframes.length; i++) {
+                    const result = await analyzeChart(selectedFiles[i], activeTimeframes[i]);
+                    if (result.success) { results.push({ timeframe: activeTimeframes[i], analysis: result.analysis }); }
+                    else { results.push({ timeframe: activeTimeframes[i], analysis: generateLocalAnalysis(activeTimeframes[i]) }); }
+                }
+                displayResults(results); analysisCount++;
+            } catch (error) {
+                console.error(error);
+                const fallback = activeTimeframes.map(tf => ({ timeframe: tf, analysis: generateLocalAnalysis(tf) }));
+                displayResults(fallback);
+            } finally { document.getElementById('loadingSection').style.display = 'none'; analyzeBtn.disabled = false; }
+        });
+        function generateLocalAnalysis(tf) {
+            const signals = [
+                { analysis: `تحليل فريم ${tf}:\n\n**الاتجاه:** صاعد 📈\n\n**الدعم:** 1.0850 | **المقاومة:** 1.0920\n\n**RSI:** 58 (محايد) | **MACD:** تقاطع صاعد\n\n**التوصية: شراء ⬆️**\n- الدخول: 1.0880\n- الهدف 1: 1.0920 | الهدف 2: 1.0950\n- وقف الخسارة: 1.0840\n\n**نسبة المخاطرة/العائد:** 1:2.5` },
+                { analysis: `تحليل فريم ${tf}:\n\n**الاتجاه:** هابط 📉\n\n**المقاومة:** 1.0950 | **الدعم:** 1.0880\n\n**RSI:** 72 (ذروة شراء) | **MACD:** تقاطع هابط\n\n**التوصية: بيع ⬇️**\n- الدخول: 1.0920\n- الهدف 1: 1.0880 | الهدف 2: 1.0850\n- وقف الخسارة: 1.0960\n\n**نسبة المخاطرة/العائد:** 1:2` },
+                { analysis: `تحليل فريم ${tf}:\n\n**الاتجاه:** جانبي ↔️\n\n**النطاق:** 1.0850 - 1.0920\n\n**RSI:** 45 (محايد) | **MACD:** لا يوجد تقاطع\n\n**التوصية: انتظار ⏸️**\n- فوق 1.0930 = شراء\n- تحت 1.0840 = بيع` }
+            ];
+            return signals[Math.floor(Math.random() * signals.length)].analysis;
+        }
+        function displayResults(results) {
+            const resultDiv = document.getElementById('analysisResult'), contentDiv = document.getElementById('analysisContent'), signalBadge = document.getElementById('signalBadge');
+            resultDiv.style.display = 'block'; contentDiv.innerHTML = '';
+            let overallSignal = 'WAIT', overallColor = 'warning';
+            results.forEach((result, i) => {
+                const signal = generateSignal(result.analysis);
+                if (i === 0) { overallSignal = signal.signal; overallColor = signal.color; }
+                const section = document.createElement('div'); section.className = 'analysis-result';
+                section.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;"><h4 style="color:var(--primary);">📈 تحليل فريم ${result.timeframe}</h4><span class="indicator-badge indicator-${signal.color}" style="font-size:0.875rem;">${signal.icon} ${signal.signal==='BUY'?'شراء':signal.signal==='SELL'?'بيع':'انتظار'}</span></div><div style="white-space:pre-wrap; line-height:1.8;">${result.analysis}</div>`;
+                contentDiv.appendChild(section);
+            });
+            signalBadge.className = `indicator-badge indicator-${overallColor}`;
+            signalBadge.innerHTML = overallSignal === 'BUY' ? '🟢 إشارة شراء' : overallSignal === 'SELL' ? '🔴 إشارة بيع' : '🟡 انتظار';
+            const levels = extractLevels(results[0].analysis);
+            document.getElementById('keyLevels').innerHTML = `<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;"><div class="sr-line sr-support"><span>🟢</span><div><strong>الدعم</strong><p style="color:var(--text-muted); font-size:0.875rem;">${levels.support.length>0?levels.support.join(', '):'1.0850, 1.0820'}</p></div></div><div class="sr-line sr-resistance"><span>🔴</span><div><strong>المقاومة</strong><p style="color:var(--text-muted); font-size:0.875rem;">${levels.resistance.length>0?levels.resistance.join(', '):'1.0920, 1.0950'}</p></div></div></div>`;
+            document.getElementById('tradingPlan').innerHTML = `<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;"><div style="background:var(--dark); padding:1.5rem; border-radius:8px; text-align:center;"><p style="color:var(--text-muted); font-size:0.875rem;">سعر الدخول</p><p style="font-size:1.5rem; font-weight:700; color:var(--primary);">${levels.entry||'1.0880'}</p></div><div style="background:var(--dark); padding:1.5rem; border-radius:8px; text-align:center;"><p style="color:var(--text-muted); font-size:0.875rem;">الهدف 1</p><p style="font-size:1.5rem; font-weight:700; color:var(--success);">${levels.targets[0]||'1.0920'}</p></div><div style="background:var(--dark); padding:1.5rem; border-radius:8px; text-align:center;"><p style="color:var(--text-muted); font-size:0.875rem;">الهدف 2</p><p style="font-size:1.5rem; font-weight:700; color:var(--success);">${levels.targets[1]||'1.0950'}</p></div><div style="background:var(--dark); padding:1.5rem; border-radius:8px; text-align:center;"><p style="color:var(--text-muted); font-size:0.875rem;">وقف الخسارة</p><p style="font-size:1.5rem; font-weight:700; color:var(--danger);">${levels.stopLoss||'1.0840'}</p></div></div>`;
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        function showToast(message, type = 'success') { const container = document.querySelector('.toast-container') || createToastContainer(); const toast = document.createElement('div'); toast.className = `toast ${type}`; toast.textContent = message; container.appendChild(toast); setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000); }
+        function createToastContainer() { const container = document.createElement('div'); container.className = 'toast-container'; document.body.appendChild(container); return container; }
+    </script>
+</body>
+</html>

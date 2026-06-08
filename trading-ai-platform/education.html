@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التعليم - منصة التداول</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><div class="logo-icon">📊</div><span>Trading AI</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="analysis.html">التحليل الذكي</a></li>
+                <li><a href="chart.html">الشارتات</a></li>
+                <li><a href="education.html">التعليم</a></li>
+            </ul>
+            <div class="nav-links"><a href="dashboard.html" class="nav-btn">لوحة التحكم</a></div>
+        </div>
+    </nav>
+    <div class="education-page">
+        <div class="section-title">
+            <h2>تعلم <span>التداول</span></h2>
+            <p>دورات احترافية من الصفر حتى الاحتراف</p>
+        </div>
+        <h3 style="margin-bottom:1.5rem; color:var(--primary);">📚 الدروس المجانية</h3>
+        <div class="features-grid" style="margin-bottom:3rem;">
+            <div class="lesson-card" onclick="openLesson('lesson1')">
+                <div class="lesson-card-header"><h3>مقدمة في التداول</h3><p style="opacity:0.8;">الدرس الأول</p></div>
+                <div class="lesson-card-body">
+                    <p style="color:var(--text-muted); margin-bottom:1rem;">تعرف على أساسيات الأسواق المالية وأنواع التداول.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.875rem; color:var(--text-muted);">⏱️ 15 دقيقة</span>
+                        <span class="btn btn-primary" style="padding:0.5rem 1rem; font-size:0.875rem; cursor:pointer;">ابدأ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lesson-card" onclick="openLesson('lesson2')">
+                <div class="lesson-card-header"><h3>أنواع الرسوم البيانية</h3><p style="opacity:0.8;">الدرس الثاني</p></div>
+                <div class="lesson-card-body">
+                    <p style="color:var(--text-muted); margin-bottom:1rem;">تعلم الفرق بين الشموع، الأعمدة، والخطوط.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.875rem; color:var(--text-muted);">⏱️ 20 دقيقة</span>
+                        <span class="btn btn-primary" style="padding:0.5rem 1rem; font-size:0.875rem; cursor:pointer;">ابدأ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lesson-card" onclick="openLesson('lesson3')">
+                <div class="lesson-card-header"><h3>مؤشر RSI</h3><p style="opacity:0.8;">الدرس الثالث</p></div>
+                <div class="lesson-card-body">
+                    <p style="color:var(--text-muted); margin-bottom:1rem;">شرح مؤشر القوة النسبية وكيفية استخدامه.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.875rem; color:var(--text-muted);">⏱️ 25 دقيقة</span>
+                        <span class="btn btn-primary" style="padding:0.5rem 1rem; font-size:0.875rem; cursor:pointer;">ابدأ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lesson-card" onclick="openLesson('lesson4')">
+                <div class="lesson-card-header"><h3>مؤشر MACD</h3><p style="opacity:0.8;">الدرس الرابع</p></div>
+                <div class="lesson-card-body">
+                    <p style="color:var(--text-muted); margin-bottom:1rem;">التقارب والتباعد - شرح كامل مع أمثلة.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.875rem; color:var(--text-muted);">⏱️ 30 دقيقة</span>
+                        <span class="btn btn-primary" style="padding:0.5rem 1rem; font-size:0.875rem; cursor:pointer;">ابدأ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h3 style="margin-bottom:1.5rem; color:var(--accent);">🔒 الدروس المدفوعة</h3>
+        <div class="features-grid" id="premiumLessons">
+            <div class="lesson-card" data-lesson="lesson5" onclick="openLesson('lesson5')">
+                <div class="lesson-overlay" id="overlay5"><div style="text-align:center;"><div style="font-size:3rem; margin-bottom:1rem;">🔒</div><p style="color:var(--accent); font-weight:600;">متاح للمشتركين فقط</p><a href="subscription.html" class="btn btn-primary" style="margin-top:1rem;">ترقية الاشتراك</a></div></div>
+                <div class="lesson-card-header"><h3>فيبوناتشي المتقدم</h3><p style="opacity:0.8;">الدرس الخامس</p></div>
+                <div class="lesson-card-body"><p style="color:var(--text-muted);">مستويات فيبوناتشي المتقدمة والتوسعات.</p></div>
+            </div>
+            <div class="lesson-card" data-lesson="lesson6" onclick="openLesson('lesson6')">
+                <div class="lesson-overlay" id="overlay6"><div style="text-align:center;"><div style="font-size:3rem; margin-bottom:1rem;">🔒</div><p style="color:var(--accent); font-weight:600;">متاح للمشتركين فقط</p><a href="subscription.html" class="btn btn-primary" style="margin-top:1rem;">ترقية الاشتراك</a></div></div>
+                <div class="lesson-card-header"><h3>نماذج الهارمونيك</h3><p style="opacity:0.8;">الدرس السادس</p></div>
+                <div class="lesson-card-body"><p style="color:var(--text-muted);">الأنماط السعرية المتقدمة والهارمونيك.</p></div>
+            </div>
+            <div class="lesson-card" data-lesson="lesson7" onclick="openLesson('lesson7')">
+                <div class="lesson-overlay" id="overlay7"><div style="text-align:center;"><div style="font-size:3rem; margin-bottom:1rem;">🔒</div><p style="color:var(--accent); font-weight:600;">متاح للمشتركين فقط</p><a href="subscription.html" class="btn btn-primary" style="margin-top:1rem;">ترقية الاشتراك</a></div></div>
+                <div class="lesson-card-header"><h3>إدارة رأس المال</h3><p style="opacity:0.8;">الدرس السابع</p></div>
+                <div class="lesson-card-body"><p style="color:var(--text-muted);">استراتيجيات إدارة المخاطر ورأس المال.</p></div>
+            </div>
+            <div class="lesson-card" data-lesson="lesson8" onclick="openLesson('lesson8')">
+                <div class="lesson-overlay" id="overlay8"><div style="text-align:center;"><div style="font-size:3rem; margin-bottom:1rem;">🔒</div><p style="color:var(--accent); font-weight:600;">متاح للمشتركين فقط</p><a href="subscription.html" class="btn btn-primary" style="margin-top:1rem;">ترقية الاشتراك</a></div></div>
+                <div class="lesson-card-header"><h3>علم النفس التداولي</h3><p style="opacity:0.8;">الدرس الثامن</p></div>
+                <div class="lesson-card-body"><p style="color:var(--text-muted);">التحكم في العواطف واتخاذ القرارات.</p></div>
+            </div>
+        </div>
+    </div>
+    <div id="lessonModal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(10,14,39,0.95); z-index:10000; overflow-y:auto;">
+        <div style="max-width:800px; margin:2rem auto; padding:2rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+                <h2 id="modalTitle" style="color:var(--primary);">عنوان الدرس</h2>
+                <button onclick="closeLesson()" style="background:var(--danger); color:white; border:none; padding:0.5rem 1rem; border-radius:var(--radius-sm); cursor:pointer; font-size:1rem;">✕ إغلاق</button>
+            </div>
+            <div id="modalContent" style="line-height:1.8; font-size:1.1rem;"></div>
+        </div>
+    </div>
+    <script type="module">
+        import { checkAuth, getUserData } from './js/auth.js';
+        let userSubscription = 'free';
+        checkAuth(async (user) => {
+            if (user) {
+                try { const userData = await getUserData(user.uid); if (userData) { userSubscription = userData.subscription || 'free'; if (userSubscription !== 'free') { document.querySelectorAll('.lesson-overlay').forEach(o => o.style.display = 'none'); } } }
+                catch (error) { console.error('Error:', error); }
+            }
+        });
+        const lessons = {
+            lesson1: { title: 'مقدمة في التداول', content: '<h3 style="color:var(--primary);">🎯 ما هو التداول؟</h3><p>التداول هو عملية شراء وبيع الأصول المالية في الأسواق المالية بهدف تحقيق الربح.</p><h3 style="color:var(--primary); margin-top:2rem;">📊 أنواع الأسواق</h3><ul style="margin:1rem 0; padding-right:1.5rem;"><li><strong>سوق الفوركس:</strong> تداول أزواج العملات</li><li><strong>سوق الأسهم:</strong> شراء وبيع أسهم الشركات</li><li><strong>سوق السلع:</strong> الذهب، النفط، الفضة</li><li><strong>العملات الرقمية:</strong> Bitcoin, Ethereum</li></ul><h3 style="color:var(--primary); margin-top:2rem;">⚠️ إدارة المخاطر</h3><p>قاعدة ذهبية: <strong>لا تخاطر بأكثر من 1-2% من رأس مالك في صفقة واحدة.</strong></p>' },
+            lesson2: { title: 'أنواع الرسوم البيانية', content: '<h3 style="color:var(--primary);">📈 1. الرسم البياني الخطي</h3><p>أبسط نوع. يربط بين أسعار الإغلاق بخط مستمر.</p><h3 style="color:var(--primary); margin-top:2rem;">🕯️ 3. الشموع اليابانية</h3><p>الأكثر شيوعاً. شمعة خضراء = صاعدة، شمعة حمراء = هابطة.</p><ul style="margin:1rem 0; padding-right:1.5rem;"><li><strong>الشمعة المطرقة:</strong> إشارة انعكاس صاعدة</li><li><strong>الرجل المشنوق:</strong> إشارة انعكاس هابطة</li><li><strong>النجمة الصباحية:</strong> نموذج انعكاس صاعد</li></ul>' },
+            lesson3: { title: 'مؤشر RSI', content: '<h3 style="color:var(--primary);">📊 ما هو RSI؟</h3><p>مؤشر القوة النسبية. يتراوح بين 0 و 100.</p><div style="background:var(--dark); padding:1.5rem; border-radius:var(--radius-sm); margin:1rem 0;"><p><strong style="color:var(--success);">ذروة بيع:</strong> RSI < 30 → فكر في الشراء</p></div><div style="background:var(--dark); padding:1.5rem; border-radius:var(--radius-sm); margin:1rem 0;"><p><strong style="color:var(--danger);">ذروة شراء:</strong> RSI > 70 → فكر في البيع</p></div>' },
+            lesson4: { title: 'مؤشر MACD', content: '<h3 style="color:var(--primary);">📈 ما هو MACD؟</h3><p>التقارب والتباعد للمتوسط المتحرك.</p><h3 style="color:var(--primary); margin-top:2rem;">🎯 إشارات الشراء</h3><div style="background:var(--dark); padding:1.5rem; border-radius:var(--radius-sm); margin:1rem 0;"><p><strong style="color:var(--success);">التقاطع الصاعد:</strong> خط MACD يعبر خط الإشارة من الأسفل</p></div><h3 style="color:var(--primary); margin-top:2rem;">🔴 إشارات البيع</h3><div style="background:var(--dark); padding:1.5rem; border-radius:var(--radius-sm); margin:1rem 0;"><p><strong style="color:var(--danger);">التقاطع الهابط:</strong> خط MACD يعبر خط الإشارة من الأعلى</p></div>' },
+            lesson5: { title: 'فيبوناتشي المتقدم', content: '<h3 style="color:var(--primary);">🔢 مستويات فيبوناتشي</h3><p>النسبة الذهبية = 1.618</p><ul style="margin:1rem 0; padding-right:1.5rem;"><li><strong>0.236:</strong> مستوى ضعيف</li><li><strong>0.382:</strong> مستوى قوي للتراجع</li><li><strong>0.500:</strong> مستوى نفسي مهم</li><li><strong>0.618:</strong> المستوى الذهبي</li></ul>' },
+            lesson6: { title: 'نماذج الهارمونيك', content: '<h3 style="color:var(--primary);">🦋 نماذج الهارمونيك</h3><p>أنماط سعرية متقدمة تستخدم فيبوناتشي.</p><ul style="margin:1rem 0; padding-right:1.5rem;"><li><strong>Gartley:</strong> نموذج كلاسيكي</li><li><strong>Butterfly:</strong> نموذج الفراشة</li><li><strong>Bat:</strong> نموذج الخفاش</li><li><strong>Crab:</strong> نموذج السرطان</li></ul>' },
+            lesson7: { title: 'إدارة رأس المال', content: '<h3 style="color:var(--primary);">💰 قواعد إدارة رأس المال</h3><p>إدارة رأس المال هي الفرق بين المتداول الناجح والفاشل.</p><h3 style="color:var(--primary); margin-top:2rem;">📏 قاعدة 1% - 2%</h3><p>لا تخاطر بأكثر من 1-2% من رأس مالك في صفقة واحدة.</p><h3 style="color:var(--primary); margin-top:2rem;">⚖️ نسبة المخاطرة/العائد</h3><p>الحد الأدنى: 1:2 (ربح ضعف الخسارة)</p>' },
+            lesson8: { title: 'علم النفس التداولي', content: '<h3 style="color:var(--primary);">🧠 علم النفس التداولي</h3><p>80% من التداول هو علم نفس، 20% هو تحليل فني.</p><h3 style="color:var(--primary); margin-top:2rem;">😈 الأعداء الثلاثة</h3><ul style="margin:1rem 0; padding-right:1.5rem;"><li><strong>الجشع:</strong> يجعلك تتجاهل أهداف الربح</li><li><strong>الخوف:</strong> يغلق الصفقات الرابحة مبكراً</li><li><strong>الأمل:</strong> ينتظر انعكاس خسارة مؤكدة</li></ul>' }
+        };
+        window.openLesson = function(lessonId) {
+            const lesson = lessons[lessonId]; if (!lesson) return;
+            if (['lesson5','lesson6','lesson7','lesson8'].includes(lessonId) && userSubscription === 'free') { showToast('🔒 هذا الدرس للمشتركين فقط!', 'warning'); return; }
+            document.getElementById('modalTitle').textContent = lesson.title;
+            document.getElementById('modalContent').innerHTML = lesson.content;
+            document.getElementById('lessonModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        };
+        window.closeLesson = function() { document.getElementById('lessonModal').style.display = 'none'; document.body.style.overflow = 'auto'; };
+        function showToast(message, type = 'success') { const container = document.querySelector('.toast-container') || createToastContainer(); const toast = document.createElement('div'); toast.className = `toast ${type}`; toast.textContent = message; container.appendChild(toast); setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000); }
+        function createToastContainer() { const container = document.createElement('div'); container.className = 'toast-container'; document.body.appendChild(container); return container; }
+    </script>
+</body>
+</html>

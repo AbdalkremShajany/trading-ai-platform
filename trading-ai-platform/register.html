@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - منصة التداول</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">📊</div>
+                <span>Trading AI</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo-icon" style="margin:0 auto 1rem; width:60px; height:60px; font-size:2rem;">📝</div>
+                    <h1>إنشاء حساب جديد</h1>
+                    <p>انضم إلى آلاف المتداولين المحترفين</p>
+                </div>
+
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="fullName" placeholder="محمد أحمد" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="email" placeholder="example@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" placeholder="8 أحرف على الأقل" required minlength="8">
+                            <button type="button" class="toggle-password" onclick="togglePassword('password')">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>تأكيد كلمة المرور</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmPassword" placeholder="أعد كتابة كلمة المرور" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">👁️</button>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:1.5rem;">
+                        <label style="display:flex; align-items:flex-start; gap:0.5rem; cursor:pointer; font-size:0.875rem; color:var(--text-muted);">
+                            <input type="checkbox" id="terms" required style="width:auto; margin-top:0.25rem;">
+                            <span>أوافق على <a href="#" style="color:var(--primary);">شروط الاستخدام</a> و <a href="#" style="color:var(--primary);">سياسة الخصوصية</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="auth-btn" id="submitBtn">إنشاء الحساب</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { registerUser } from './js/auth.js';
+
+        // Toggle password
+        window.togglePassword = function(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        };
+
+        // Register form
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const btn = document.getElementById('submitBtn');
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Validation
+            if (password !== confirmPassword) {
+                showToast('❌ كلمتا المرور غير متطابقتين', 'error');
+                return;
+            }
+
+            if (password.length < 8) {
+                showToast('❌ كلمة المرور يجب أن تكون 8 أحرف على الأقل', 'error');
+                return;
+            }
+
+            btn.innerHTML = '<span class="spinner" style="width:20px;height:20px;border-width:2px;display:inline-block;vertical-align:middle;margin-left:8px;"></span> جاري الإنشاء...';
+            btn.disabled = true;
+
+            const result = await registerUser(email, password, name);
+
+            if (result.success) {
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            } else {
+                btn.innerHTML = 'إنشاء الحساب';
+                btn.disabled = false;
+            }
+        });
+
+        // Toast function
+        function showToast(message, type = 'success') {
+            const container = document.querySelector('.toast-container') || createToastContainer();
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function createToastContainer() {
+            const container = document.createElement('div');
+            container.className = 'toast-container';
+            document.body.appendChild(container);
+            return container;
+        }
+    </script>
+</body>
+</html>

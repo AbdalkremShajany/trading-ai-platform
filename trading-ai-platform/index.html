@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تعلم التداول والتحليل الاحترافي</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">📊</div>
+                <span>Trading AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="analysis.html">التحليل الذكي</a></li>
+                <li><a href="chart.html">الشارتات</a></li>
+                <li><a href="education.html">التعليم</a></li>
+                <li><a href="subscription.html">الاشتراكات</a></li>
+            </ul>
+            <div class="nav-links">
+                <a href="login.html" class="nav-btn" id="loginBtn">تسجيل الدخول</a>
+                <a href="dashboard.html" class="nav-btn" id="dashboardBtn" style="display:none;">لوحة التحكم</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">الرئيسية</a>
+        <a href="analysis.html">التحليل الذكي</a>
+        <a href="chart.html">الشارتات</a>
+        <a href="education.html">التعليم</a>
+        <a href="subscription.html">الاشتراكات</a>
+        <a href="login.html">تسجيل الدخول</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>🤖</span>
+                <span>مدعوم بالذكاء الاصطناعي المتقدم</span>
+            </div>
+            <h1>
+                تعلم التداول باحترافية<br>
+                <span>مع التحليل الذكي</span>
+            </h1>
+            <p>
+                منصة متكاملة لتحليل الأسواق المالية باستخدام الذكاء الاصطناعي. 
+                احصل على توصيات دقيقة، تحليل فني متقدم، وتعليم احترافي في مكان واحد.
+            </p>
+            <div class="hero-buttons">
+                <a href="analysis.html" class="btn btn-primary">
+                    <span>🚀</span>
+                    <span>ابدأ التحليل الآن</span>
+                </a>
+                <a href="education.html" class="btn btn-outline">
+                    <span>📚</span>
+                    <span>تعلم التداول</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>10K+</h3>
+                <p>مستخدم نشط</p>
+            </div>
+            <div class="stat-item">
+                <h3>95%</h3>
+                <p>دقة التحليل</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>تحليل فوري</p>
+            </div>
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>أداة تحليل</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-title">
+            <h2>مميزات <span>المنصة</span></h2>
+            <p>كل ما تحتاجه للتداول الناجح في مكان واحد</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🤖</div>
+                <h3>تحليل ذكي بالصور</h3>
+                <p>ارفع صورة الشارت ودع الذكاء الاصطناعي يحللها لك باحترافية. يدعم جميع الفريمات والأزواج.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">📈</div>
+                <h3>شارتات حية</h3>
+                <p>شارتات TradingView احترافية مع جميع المؤشرات الفنية والأدوات المتقدمة للتحليل.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🎯</div>
+                <h3>توصيات دقيقة</h3>
+                <p>احصل على توصيات شراء/بيع مع نقاط الدخول، الأهداف، ووقف الخسارة بدقة عالية.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">📚</div>
+                <h3>تعليم احترافي</h3>
+                <p>دورات تعليمية متكاملة في التحليل الفني والأساسي للمبتدئين والمحترفين.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🔔</div>
+                <h3>تنبيهات فورية</h3>
+                <p>تلقي إشعارات فورية عند الوصول إلى مستويات الدعم والمقاومة أو ظهور فرص تداول.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🔒</div>
+                <h3>أمان كامل</h3>
+                <p>بياناتك محمية بتشفير متقدم. تسجيل دخول آمن مع التحقق الثنائي.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Preview -->
+    <section class="pricing">
+        <div class="section-title">
+            <h2>خطط <span>الاشتراك</span></h2>
+            <p>اختر الخطة المناسبة لاحتياجاتك</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>المجاني</h3>
+                <div class="price">$0 <span>/شهر</span></div>
+                <ul class="pricing-features">
+                    <li>5 تحليلات/شهر</li>
+                    <li>معلومات أساسية عن المؤشرات</li>
+                    <li>شارتات حية</li>
+                    <li>دعم البريد الإلكتروني</li>
+                </ul>
+                <a href="register.html" class="btn btn-outline" style="width:100%;">ابدأ مجاناً</a>
+            </div>
+            <div class="pricing-card featured">
+                <h3>الاحترافي</h3>
+                <div class="price">$29 <span>/شهر</span></div>
+                <ul class="pricing-features">
+                    <li>تحليلات غير محدودة</li>
+                    <li>تحليل جميع الفريمات</li>
+                    <li>دورات تعليمية كاملة</li>
+                    <li>توصيات يومية</li>
+                    <li>دعم على مدار الساعة</li>
+                </ul>
+                <a href="subscription.html" class="btn btn-primary" style="width:100%;">اشترك الآن</a>
+            </div>
+            <div class="pricing-card">
+                <h3>المدير</h3>
+                <div class="price">$99 <span>/شهر</span></div>
+                <ul class="pricing-features">
+                    <li>كل مميزات الاحترافي</li>
+                    <li>تحليل AI متقدم</li>
+                    <li>استراتيجيات مخصصة</li>
+                    <li>جلسات خاصة مع المحللين</li>
+                    <li>API كامل</li>
+                </ul>
+                <a href="subscription.html" class="btn btn-outline" style="width:100%;">تواصل معنا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background:var(--dark-light); padding:3rem 2rem; text-align:center; border-top:1px solid rgba(0,212,255,0.1);">
+        <div style="max-width:1200px; margin:0 auto;">
+            <div class="logo" style="justify-content:center; margin-bottom:1.5rem;">
+                <div class="logo-icon">📊</div>
+                <span>Trading AI</span>
+            </div>
+            <p style="color:var(--text-muted); margin-bottom:1.5rem;">
+                منصة تعلم التداول والتحليل الاحترافي - جميع الحقوق محفوظة © 2026
+            </p>
+            <div style="display:flex; gap:1.5rem; justify-content:center;">
+                <a href="#" style="color:var(--text-muted); text-decoration:none;">الشروط</a>
+                <a href="#" style="color:var(--text-muted); text-decoration:none;">الخصوصية</a>
+                <a href="#" style="color:var(--text-muted); text-decoration:none;">الدعم</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { checkAuth } from './js/auth.js';
+
+        // Check auth state
+        checkAuth((user) => {
+            const loginBtn = document.getElementById('loginBtn');
+            const dashboardBtn = document.getElementById('dashboardBtn');
+
+            if (user) {
+                loginBtn.style.display = 'none';
+                dashboardBtn.style.display = 'inline-block';
+            }
+        });
+
+        // Mobile menu toggle
+        window.toggleMobileMenu = function() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        };
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
